@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 5 – Clothes – Lesson 2</title>
+<style>
+:root{--navy:#173b5e;--teal:#159f91;--pale:#f1f7fa;--line:#d7e2e8;--ink:#243746}
+*{box-sizing:border-box}body{margin:0;background:#eef4f8;color:var(--ink);font-family:Arial,sans-serif;padding:22px}
+.wrap{max-width:1000px;margin:auto;background:white;border-radius:20px;padding:clamp(18px,4vw,36px);box-shadow:0 8px 30px #183a5514}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:2px solid #edf1f4;padding-bottom:16px}
+.brand{font-weight:900;color:#c81036;font-size:25px;line-height:.9}.brand span{display:block;color:#111;font-size:19px;margin-left:25px}
+.meta{text-align:right;font-size:12px;line-height:1.8;color:#333}.meta input{border:0;border-bottom:1px dotted #555;width:145px}
+h1{text-align:center;color:#111;font-size:26px;margin:22px 0 2px}h2{text-align:center;font-size:17px;margin:0 0 28px;color:var(--navy)}
+section{margin:24px 0 34px}h3{color:var(--navy);font-size:21px;margin:0 0 7px}.sub{color:#71818d;margin:0 0 18px;font-size:14px}
+.gridwrap{display:flex;justify-content:center;overflow-x:auto;padding:5px}.wordgrid{display:grid;grid-template-columns:repeat(11,minmax(30px,44px));gap:3px;touch-action:none;user-select:none}
+.cell{height:42px;border:1px solid #b9c8d1;border-radius:7px;background:#f9fcfd;color:#203c55;font-weight:800;font-size:16px;display:grid;place-items:center;cursor:pointer}
+.cell.selected{background:#bfeee6;border-color:var(--teal);color:#075e55}.cell.found{background:#d8f4df;border-color:#55a76b;color:#17632c}
+.words{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:18px auto;max-width:720px}
+.word{border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:14px;background:#f8fbfc}.word.done{background:#e0f5e8;border-color:#69b77d;text-decoration:line-through;color:#27703a}
+.note{font-size:13px;color:#60717c;text-align:center}
+button{border:0;border-radius:10px;padding:11px 17px;background:var(--teal);color:white;font-weight:700;cursor:pointer}button.secondary{background:#e9f0f4;color:#24445e}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.question{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fcfefe}
+.question select{border:1px solid #c9d7df;border-radius:8px;padding:9px 12px;color:var(--navy);font-weight:700;background:white;min-width:130px}
+.feedback{font-weight:700;font-size:13px;min-width:70px}.correct{color:#21834b}.wrong{color:#c34a4a}
+.letterbox{border:2px solid #a8bfd0;border-radius:16px;padding:20px 16px;margin:14px 0;background:#fbfdff;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.letter{font-size:clamp(17px,2.4vw,22px);font-weight:700;letter-spacing:1px;padding:5px 2px;cursor:pointer;border-radius:5px}.letter.active{background:#bfeee6;color:#075e55}.letter.found{background:#d8f4df;color:#17632c}
+.foundlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px}.foundtag{padding:7px 12px;border-radius:18px;background:#e0f5e8;color:#17632c;font-weight:700;font-size:13px}
+
+.choice-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.choice{padding:7px 10px;font-size:12px;border:1px solid #cbd9e1}
+.choice.picked{background:#d5f1eb;color:#075e55;border-color:var(--teal)}
+.sentence-line{flex-basis:100%;padding-top:5px}
+.answer-blank{display:inline-block;min-width:118px;border-bottom:2px solid #667d8c;color:transparent;line-height:1.5}
+.answer-blank.filled{color:var(--navy);font-weight:700;border-bottom-color:var(--teal)}
+@media(max-width:600px){body{padding:8px}.wrap{padding:15px}.brand{font-size:20px}.meta{font-size:10px}.question{grid-template-columns:25px 1fr}.question select{grid-column:2;justify-self:start}.feedback{grid-column:2}}
+</style></head>
+<body><main class="wrap">
+<header><div class="brand">FREETALK<span>ENGLISH</span></div><div class="meta"><b>HOME STUDY WORKSHEET</b><br>UNIT 5 – LESSON 2<br>Name: <input aria-label="Name"><br>Date: <input aria-label="Date"></div></header>
+<h1>UNIT 5: CLOTHES</h1><h2>Lesson 2: Vocabulary – Song</h2>
+
+<section>
+<h3>I. 🔎 Search the words about clothes</h3><p class="sub">Drag across the letters (or tap the first and last letter) to find the hidden words. Words can go horizontally or vertically.</p>
+<div class="gridwrap"><div class="wordgrid" id="grid"></div></div>
+<div class="words" id="wordList"></div><p class="note" id="gridStatus">Find the hidden words in the letter grid.</p>
+<div class="actions"><button class="secondary" onclick="resetGrid()">Try again</button></div>
+</section>
+
+<section>
+<h3>II. ✏️ Complete the sentences</h3><p class="sub">Choose <b>This is</b> or <b>These are</b>. Tap an answer before each sentence. The blank stays visible until you choose.</p>
+<div id="sentences"></div><div class="actions"><button onclick="checkSentences()">Check answers</button><button class="secondary" onclick="resetSentences()">Try again</button></div><p class="note" id="sentenceScore"></p>
+</section>
+
+<section>
+<h3>III. ⭕ Find the 6 words</h3><p class="sub">Drag across the letters to find each clothing word, just like in Exercise I. Use the word hints below.</p>
+<div class="words" id="circleHints"></div>
+<div class="letterbox" id="string1"></div><div class="letterbox" id="string2"></div>
+<div class="foundlist" id="foundWords"></div><p class="note" id="circleStatus">Drag over the letters in the correct order.</p>
+<div class="actions"><button class="secondary" onclick="resetCircle()">Try again</button></div>
+</section>
+</main>
+<script>
+const matrix=[
+"SHFBSDBELTS","LISDCXSAVUH","IKPLAINZSBO","PIFHRDIDSFR","PNVLFVOVTST",
+"EGRUBWKEHQS","RBDFDQMIGAG","SOWOWCBNIXB","WOOLSWEATER","ATFOCVBESAX","XSHCWHPBMBC"
+];
+/* Words that can be read clearly in the supplied 11x11 puzzle. */
+const targets=["SLIPPERS","SHORTS","SCARF","BOOTS","BELTS","PLAIN","WOOL","SWEATER"];
+let start=null,dragging=false,selected=[],found=new Set();
+const gridEl=document.getElementById('grid');
+matrix.forEach((row,r)=>[...row].forEach((ch,c)=>{let b=document.createElement('div');b.className='cell';b.textContent=ch;b.dataset.r=r;b.dataset.c=c;gridEl.appendChild(b)}));
+const cells=[...document.querySelectorAll('.cell')];
+function idx(r,c){return r*11+c}
+function line(a,b){let dr=b.r-a.r,dc=b.c-a.c;if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return [];
+let n=Math.max(Math.abs(dr),Math.abs(dc));if(n>10)return [];let sr=Math.sign(dr),sc=Math.sign(dc);return Array.from({length:n+1},(_,i)=>idx(a.r+sr*i,a.c+sc*i))}
+function paint(ids){cells.forEach(x=>x.classList.remove('selected'));ids.forEach(i=>cells[i].classList.add('selected'))}
+function getCell(e){let el=e.target.closest('.cell');return el?{r:+el.dataset.r,c:+el.dataset.c}:null}
+gridEl.addEventListener('pointerdown',e=>{let p=getCell(e);if(!p)return;dragging=true;start=p;selected=[idx(p.r,p.c)];paint(selected);gridEl.setPointerCapture(e.pointerId)});
+gridEl.addEventListener('pointermove',e=>{if(!dragging||!start)return;let el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');if(!el)return;let p={r:+el.dataset.r,c:+el.dataset.c};selected=line(start,p);paint(selected)});
+gridEl.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;submitSelection();});
+gridEl.addEventListener('pointercancel',()=>{dragging=false});
+function submitSelection(){if(!selected.length)return;let s=selected.map(i=>cells[i].textContent).join(''),rev=[...s].reverse().join('');let w=targets.find(x=>x===s||x===rev);if(w&&!found.has(w)){found.add(w);selected.forEach(i=>cells[i].classList.add('found'));}paint([]);updateGrid()}
+function updateGrid(){document.getElementById('wordList').innerHTML=targets.map(w=>`<span class="word ${found.has(w)?'done':''}">${w}</span>`).join('');document.getElementById('gridStatus').textContent=`Found ${found.size}/${targets.length} words.`+(found.size===targets.length?' Great job!':'')}
+function resetGrid(){found.clear();cells.forEach(x=>x.classList.remove('found','selected'));updateGrid()}
+updateGrid();
+
+const qs=[
+["my shorts","These are"],["my favorite hiking boots","These are"],["her leather hat","This is"],
+["his ski jacket","This is"],["mom’s scarf","This is"],["their slippers","These are"],["my wool sweater","This is"]
+];
+document.getElementById('sentences').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}.</b><div class="choice-wrap"><button type="button" class="secondary choice" id="a${i}" onclick="chooseSentence(${i},'This is')">This is</button> <button type="button" class="secondary choice" id="b${i}" onclick="chooseSentence(${i},'These are')">These are</button><div class="sentence-line"><span id="answer${i}" class="answer-blank">____________</span> ${q[0]}.</div></div><span class="feedback" id="f${i}"></span></div>`).join('');
+const chosen={};
+function chooseSentence(i,v){chosen[i]=v;document.getElementById('answer'+i).textContent=v;document.getElementById('answer'+i).classList.add('filled');['a'+i,'b'+i].forEach(id=>document.getElementById(id).classList.remove('picked'));document.getElementById((v==='This is'?'a':'b')+i).classList.add('picked');document.getElementById('f'+i).textContent='';}
+function checkSentences(){let score=0;qs.forEach((q,i)=>{let ok=chosen[i]===q[1],f=document.getElementById('f'+i);f.textContent=ok?'Correct':(chosen[i]?'Try again':'Choose');f.className='feedback '+(ok?'correct':'wrong');if(ok)score++});document.getElementById('sentenceScore').textContent=`Your score: ${score} / 7`}
+function resetSentences(){qs.forEach((q,i)=>{delete chosen[i];document.getElementById('answer'+i).textContent='____________';document.getElementById('answer'+i).classList.remove('filled');['a'+i,'b'+i].forEach(id=>document.getElementById(id).classList.remove('picked'));let f=document.getElementById('f'+i);f.textContent='';f.className='feedback'});document.getElementById('sentenceScore').textContent=''}
+
+const strings=["SHDCDAFANCYJHBDPLAINHECOLORFUL","ASJBOOTSJNWSWEATERMNCEJACKETSB"];
+const needed=["FANCY","PLAIN","COLORFUL","BOOTS","SWEATER","JACKETS"];
+let dragStart=null,draggingLetters=false,draggedLetters=[],foundCircle=new Set();
+document.getElementById('circleHints').innerHTML=needed.map(w=>`<span class="word" id="hint-${w}">${w}</span>`).join('');
+function renderString(id,str){let box=document.getElementById(id);[...str].forEach((ch,i)=>{let s=document.createElement('span');s.className='letter';s.textContent=ch;s.dataset.pos=i;s.dataset.group=id;box.appendChild(s)})}
+renderString('string1',strings[0]);renderString('string2',strings[1]);
+function getLetter(e){let el=e.target.closest('.letter');return el?el:null}
+function letterPath(a,b){if(!a||!b||a.dataset.group!==b.dataset.group)return [];let x=+a.dataset.pos,y=+b.dataset.pos;let lo=Math.min(x,y),hi=Math.max(x,y);if(hi-lo>20)return [];return [...document.querySelectorAll(`.letter[data-group="${a.dataset.group}"]`)].filter(el=>+el.dataset.pos>=lo&&+el.dataset.pos<=hi)}
+document.querySelectorAll('.letterbox').forEach(box=>{
+ box.addEventListener('pointerdown',e=>{let el=getLetter(e);if(!el||el.classList.contains('found'))return;draggingLetters=true;dragStart=el;draggedLetters=[el];el.classList.add('active');box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!draggingLetters)return;let el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.letter');if(!el||el.classList.contains('found'))return;let path=letterPath(dragStart,el);if(!path.length)return;document.querySelectorAll('.letter.active').forEach(x=>x.classList.remove('active'));draggedLetters=path;path.forEach(x=>x.classList.add('active'))});
+ box.addEventListener('pointerup',()=>{if(!draggingLetters)return;draggingLetters=false;submitDraggedWord();dragStart=null;draggedLetters=[]});
+ box.addEventListener('pointercancel',()=>{draggingLetters=false;document.querySelectorAll('.letter.active').forEach(x=>x.classList.remove('active'));dragStart=null;draggedLetters=[]});
+});
+function submitDraggedWord(){if(!draggedLetters.length)return;let s=draggedLetters.map(x=>x.textContent).join('');let rev=[...s].reverse().join('');let match=needed.find(w=>w===s||w===rev);if(match&&!foundCircle.has(match)){foundCircle.add(match);draggedLetters.forEach(x=>{x.classList.remove('active');x.classList.add('found')});document.getElementById('hint-'+match).classList.add('done')}else{draggedLetters.forEach(x=>x.classList.remove('active'))}updateCircle()}
+function updateCircle(){document.getElementById('foundWords').innerHTML=[...foundCircle].map(w=>`<span class="foundtag">${w}</span>`).join('');document.getElementById('circleStatus').textContent=`Found ${foundCircle.size}/6 words.`+(foundCircle.size===6?' Excellent!':'')}
+function resetCircle(){foundCircle.clear();dragStart=null;draggingLetters=false;draggedLetters=[];document.querySelectorAll('.letter').forEach(x=>x.classList.remove('active','found'));needed.forEach(w=>document.getElementById('hint-'+w).classList.remove('done'));updateCircle()}
+updateCircle();
+</script>
+<script src="homework-score-bot.js"></script>
+<script src="speaking-recognition.js"></script>
+<script src="tracker.js"></script>
+</body></html>

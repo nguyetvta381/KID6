@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 - Sports | Match, Listen & Speak</title>
+<style>
+:root{--navy:#183653;--blue:#e4f0ff;--line:#8aa8c2;--green:#23865b;--red:#c83c4b}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#172b40;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:980px;margin:24px auto;padding:24px;background:#fff;border-radius:18px;box-shadow:0 5px 22px #17324b12}
+header{text-align:center;margin-bottom:24px}.brand{font-weight:900;letter-spacing:1px;color:#c5163b;font-size:23px;line-height:1}.brand span{display:block;color:#111;font-size:17px;letter-spacing:2px}
+h1{font-size:27px;margin:20px 0 4px;color:#142d49}.subtitle{font-weight:700;color:#52677e}
+.part-title{background:var(--blue);color:#173653;border-radius:12px;padding:13px 16px;font-weight:800;margin:22px 0 10px}
+.hint{font-size:14px;color:#637487;margin:8px 2px 16px;line-height:1.5}
+.match-board{position:relative;display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(35px,10vw,120px);padding:12px 18px 18px;border:1px solid #d5e0e9;border-radius:15px;background:#fff;overflow:hidden}
+.match-col{display:flex;flex-direction:column;justify-content:space-around;gap:12px;position:relative;z-index:2}
+.match-item{min-height:54px;border:2px solid var(--line);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px 14px;font-size:17px;font-weight:700;color:var(--navy);cursor:pointer;user-select:none;transition:.15s}
+.match-item.verb{min-height:66px;font-size:19px}
+.match-item.active{background:#fff6d9;border-color:#d5a62a;box-shadow:0 0 0 3px #f7e6a8}
+.match-item.connected{background:#edf8f1;border-color:#65a986;color:#17633f}
+.match-item.wrong{border-color:var(--red);background:#fff0f1}
+.line-layer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.connection{fill:none;stroke:#23865b;stroke-width:3.5;stroke-linecap:round;opacity:.9}
+.connection.wrong{stroke:var(--red)}
+.match-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+button{border:0;border-radius:10px;padding:11px 17px;font-weight:800;cursor:pointer;background:var(--navy);color:white}
+button.secondary{background:#e8eef5;color:var(--navy)}
+.feedback{font-weight:700;min-height:24px;margin:8px 0}
+.legend{font-size:13px;color:#687b8d;margin-top:8px}
+.pattern{color:#183653;background:#fff8df;border-radius:10px;padding:12px;margin:10px 0;font-size:15px;line-height:1.8}
+.sentence-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sentence-card{border:1px solid #d6e0e9;border-radius:13px;padding:14px;background:#fff;min-width:0}
+.sentence-card p{margin:0 0 9px;font-weight:700}
+.record-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.record-row button{padding:9px 12px;font-size:13px}
+.listen{background:#e8f3ff;color:#183653;border:1px solid #b9d2e8}
+.listen:hover{background:#d9ebff}
+.status{font-size:12px;color:#637487}
+audio{width:100%;margin-top:9px}
+.tip{font-size:13px;color:#6c7d8e;line-height:1.5}
+@media(max-width:620px){.wrap{margin:0;padding:15px;border-radius:0}.match-board{gap:24px;padding:10px 9px}.match-item{min-height:48px;padding:8px 5px;font-size:15px}.match-item.verb{min-height:58px;font-size:17px}.sentence-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">FREETALK <span>ENGLISH</span></div><h1>UNIT 6: SPORTS</h1><div class="subtitle">Lesson 1: Vocabulary – Match & Speak</div></header>
+
+<div class="part-title">PART 1 · Match the words.</div>
+<div class="hint">Match the verbs on the left with the correct words on the right. One verb can match more than one word. Click a verb, then click a word to draw a line. You can also drag from one word to another.</div>
+
+<div class="match-board" id="matchBoard">
+  <svg class="line-layer" id="lineLayer" aria-hidden="true"></svg>
+  <div class="match-col" id="verbs">
+    <div class="match-item verb" data-verb="play">play</div>
+    <div class="match-item verb" data-verb="do">do</div>
+    <div class="match-item verb" data-verb="catch">catch</div>
+    <div class="match-item verb" data-verb="ride">ride</div>
+  </div>
+  <div class="match-col" id="objects">
+    <div class="match-item object" data-object="basketball">basketball</div>
+    <div class="match-item object" data-object="tennis">tennis</div>
+    <div class="match-item object" data-object="a bike">a bike</div>
+    <div class="match-item object" data-object="taekwondo">taekwondo</div>
+    <div class="match-item object" data-object="soccer">soccer</div>
+    <div class="match-item object" data-object="baseball">baseball</div>
+    <div class="match-item object" data-object="a ball">a ball</div>
+  </div>
+</div>
+<div class="legend">Tip: Connect one verb to several words where possible. To change a match, click the connected word again.</div>
+<div class="match-actions"><button id="check">Check answers</button><button class="secondary" id="reset">Try again</button></div>
+<div class="feedback" id="matchFeedback" aria-live="polite"></div>
+
+<div class="part-title">PART 2 · Speak in sentences.</div>
+<div class="hint">First tap <b>Listen</b> to hear the model sentence. Then tap <b>Record</b> and say the sentence. Listen to your recording and try again.</div>
+<div class="pattern"><b>Sentence patterns:</b><br>• I play basketball / tennis / soccer / baseball.<br>• I do taekwondo.<br>• I catch a ball.<br>• I ride a bike.</div>
+<div class="sentence-list" id="speaking">
+  <div class="sentence-card"><p>1. I play basketball.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+  <div class="sentence-card"><p>2. I play tennis.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+  <div class="sentence-card"><p>3. I do taekwondo.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+  <div class="sentence-card"><p>4. I catch a ball.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+  <div class="sentence-card"><p>5. I ride a bike.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+  <div class="sentence-card"><p>6. I play soccer.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+  <div class="sentence-card"><p>7. I play baseball.</p><div class="record-row"><button class="listen" type="button">▶ Listen</button><button class="record">● Record</button><button class="stop secondary" disabled>Stop</button><span class="status">Ready to record</span></div><audio controls hidden></audio></div>
+</div>
+<p class="tip">Microphone note: Allow microphone access when your browser asks. Recording works on HTTPS websites or localhost; some browsers may block microphone access when this file is opened directly.</p>
+</div>
+<script>
+const board=document.getElementById('matchBoard'),svg=document.getElementById('lineLayer');
+const verbEls=[...document.querySelectorAll('[data-verb]')],objectEls=[...document.querySelectorAll('[data-object]')];
+const correct={basketball:'play',tennis:'play','a bike':'ride',taekwondo:'do',soccer:'play',baseball:'play','a ball':'catch'};
+let activeVerb=null,links={};
+function point(el,side){const r=el.getBoundingClientRect(),b=board.getBoundingClientRect();return{x:(side==='right'?r.right:r.left)-b.left,y:r.top+r.height/2-b.top};}
+function render(){
+ svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${board.clientWidth} ${board.clientHeight}`);
+ Object.entries(links).forEach(([obj,verb])=>{
+  const v=verbEls.find(e=>e.dataset.verb===verb),o=objectEls.find(e=>e.dataset.object===obj);
+  if(!v||!o)return;const a=point(v,'right'),b=point(o,'left');
+  const curve=Math.max(24,(b.x-a.x)*.38);
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',`M ${a.x} ${a.y} C ${a.x+curve} ${a.y}, ${b.x-curve} ${b.y}, ${b.x} ${b.y}`);
+  p.setAttribute('class','connection');svg.appendChild(p);
+ });
+ objectEls.forEach(o=>o.classList.toggle('connected',!!links[o.dataset.object]));
+}
+verbEls.forEach(v=>v.addEventListener('click',()=>{
+ activeVerb=v.dataset.verb;verbEls.forEach(x=>x.classList.toggle('active',x===v));
+}));
+objectEls.forEach(o=>{
+ o.addEventListener('click',()=>{
+  const key=o.dataset.object;
+  if(links[key]){delete links[key];o.classList.remove('wrong');render();return;}
+  if(!activeVerb)return;
+  links[key]=activeVerb;verbEls.forEach(x=>x.classList.remove('active'));activeVerb=null;render();
+ });
+});
+document.getElementById('check').addEventListener('click',()=>{
+ let right=0,total=Object.keys(correct).length;
+ objectEls.forEach(o=>{const key=o.dataset.object,ok=links[key]===correct[key];if(ok)right++;o.classList.toggle('wrong',!!links[key]&&!ok);});
+ const f=document.getElementById('matchFeedback');
+ f.textContent=`You matched ${right} out of ${total} correctly. ${right===total?'Excellent work!':'Check the red answers and try again.'}`;
+ f.style.color=right===total?'#23865b':'#b33a45';
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ links={};activeVerb=null;verbEls.forEach(v=>v.classList.remove('active'));objectEls.forEach(o=>o.classList.remove('wrong','connected'));render();document.getElementById('matchFeedback').textContent='';
+});
+window.addEventListener('resize',render);window.addEventListener('load',render);
+
+// Play a spoken model sentence using the browser's English text-to-speech voice.
+function speakModel(text, status){
+  if(!('speechSynthesis' in window)){
+    status.textContent='Sample audio is not supported in this browser.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';
+  utterance.rate=0.85;
+  utterance.pitch=1;
+  utterance.onstart=()=>{status.textContent='Playing the model sentence…';};
+  utterance.onend=()=>{status.textContent='Now try saying the sentence. Tap Record.';};
+  utterance.onerror=()=>{status.textContent='Could not play the sample. Please try again.';};
+  window.speechSynthesis.speak(utterance);
+}
+document.querySelectorAll('.sentence-card').forEach(card=>{
+ const listen=card.querySelector('.listen');
+ const status=card.querySelector('.status');
+ const sentence=card.querySelector('p').textContent.replace(/^\\d+\\.\\s*/,'');
+ listen.addEventListener('click',()=>speakModel(sentence,status));
+});
+
+let recorder=null,stream=null,chunks=[];
+document.querySelectorAll('.sentence-card').forEach(card=>{
+ const rec=card.querySelector('.record'),stop=card.querySelector('.stop'),status=card.querySelector('.status'),audio=card.querySelector('audio');
+ rec.addEventListener('click',async()=>{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Recording is not supported in this browser.';return;}
+  try{
+   if(recorder&&recorder.state==='recording')recorder.stop();
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);
+   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   recorder.onstop=()=>{audio.src=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||'audio/webm'}));audio.hidden=false;stream.getTracks().forEach(t=>t.stop());status.textContent='Recording saved. Listen and try again.';rec.disabled=false;stop.disabled=true;};
+   recorder.start();rec.disabled=true;stop.disabled=false;status.textContent='Recording… Say the sentence now.';
+  }catch(e){status.textContent='Please allow microphone access and try again.';}
+ });
+ stop.addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();});
+});
+</script>
+
+<script src="homework-score-bot.js"></script>
+<script src="speaking-recognition.js"></script>
+<script src="tracker.js"></script>
+</body>
+</html>
