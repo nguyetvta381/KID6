@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freetalk English | Unit 5 Clothes – Lesson 4</title>
+<style>
+:root{--navy:#173b5e;--teal:#18a999;--pale:#eef7fa;--line:#dce6eb;--ink:#243746;--red:#c8102e}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+header,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #173b5e0c}
+header{padding:22px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:900;line-height:.9;letter-spacing:1px;color:var(--red);font-size:27px}.brand span{display:block;color:#111;font-size:20px;text-align:center;letter-spacing:2px;margin-top:5px}
+.meta{text-align:right;font-size:13px;line-height:1.8}.meta input{border:0;border-bottom:1px dotted #777;padding:4px;width:160px;outline:none}
+h1{text-align:center;color:var(--navy);font-size:25px;margin:22px 0 4px} .subtitle{text-align:center;color:#607586;margin:0 0 24px}
+.panel{padding:22px;margin:18px 0}.section-title{font-size:21px;color:var(--navy);font-weight:800;margin:0 0 8px}.instructions{color:#667784;margin:0 0 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.art-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fcfefe;text-align:center}
+.art-card h3{color:var(--navy);margin:4px 0 10px}.art-stage{position:relative;width:100%;height:350px;background:#fff;border:1px dashed #cbd8df;border-radius:12px;overflow:hidden;touch-action:none}
+.art-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.draw-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.draw-toolbar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0 8px}
+.draw-toolbar input[type=color]{width:42px;height:34px;border:1px solid #cbd8df;border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.draw-toolbar input[type=range]{width:105px;accent-color:var(--teal)}
+.tool.active{background:var(--navy);color:#fff}
+
+.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;background:#e9f1f5;color:var(--navy);margin:4px}.btn.primary{background:var(--teal);color:#fff}.btn:hover{filter:brightness(.97)}
+.hint{font-size:13px;color:#73818a}.sample{background:#f0f7fa;border-left:4px solid var(--teal);padding:15px 17px;border-radius:10px;line-height:1.8;font-size:17px}
+.prompt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.prompt div{background:#f8fbfc;border:1px solid var(--line);border-radius:12px;padding:13px}.prompt b{color:var(--navy)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.recording{font-weight:700;color:#b42318;min-height:22px}.recording.on:before{content:"● ";color:#d92d20}
+textarea{width:100%;min-height:92px;border:1px solid #cbd8df;border-radius:10px;padding:12px;font:16px Arial;resize:vertical}
+audio{width:100%;margin-top:10px}
+footer{text-align:center;color:#8a969e;font-size:12px;padding:10px}
+@media(max-width:700px){.two,.prompt{grid-template-columns:1fr}.art-stage{height:330px}header{justify-content:center;text-align:center}.meta{text-align:center}}
+@media print{body{background:#fff}.wrap{margin:0;max-width:none}.panel,header{box-shadow:none;break-inside:avoid}.controls,.palette,.hint,.btn{display:none!important}.art-stage{height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">FREETALK<span>ENGLISH</span></div>
+  <div class="meta"><b>HOME STUDY WORKSHEET</b><br>UNIT 5 – LESSON 4<br>Name: <input aria-label="Name"><br>Date: <input aria-label="Date"></div>
+</header>
+<h1>UNIT 5: CLOTHES</h1>
+<p class="subtitle">Lesson 4: Story – Draw, Color and Speak!</p>
+
+<section class="panel">
+  <h2 class="section-title">I. 🎨 Draw and Color the Pictures</h2>
+  <p class="instructions">Use the drawing tools to color the two pictures. Select <b>Draw</b>, choose a color and draw with your mouse or finger. Choose <b>Eraser</b> to erase.</p>
+  <div class="two">
+    <div class="art-card">
+      <h3>1. The Boy – School Uniform</h3>
+      <div class="art-stage">
+        <img src="data:image/png;base64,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" alt="Original boy wearing a school uniform line drawing">
+        <canvas class="draw-canvas" aria-label="Drawing area for the boy picture"></canvas>
+      </div>
+      <div class="hint">Color the hair, face, shirt, tie, trousers and shoes.</div>
+    </div>
+    <div class="art-card">
+      <h3>2. The Girl – A Pretty Dress</h3>
+      <div class="art-stage">
+        <img src="data:image/png;base64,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" alt="Original girl wearing a pretty dress line drawing">
+        <canvas class="draw-canvas" aria-label="Drawing area for the girl picture"></canvas>
+      </div>
+      <div class="hint">Color the hair, face, dress, arms and shoes.</div>
+    </div>
+  </div>
+  <div class="draw-toolbar" aria-label="Drawing tools">
+    <button class="btn primary tool active" data-tool="draw">✏️ Draw</button>
+    <button class="btn tool" data-tool="eraser">🧽 Eraser</button>
+    <button class="btn tool" data-tool="clear">🗑 Clear</button>
+    <label class="hint"><b>Color</b></label>
+    <input id="drawColor" type="color" value="#f2b98f" aria-label="Choose drawing color">
+    <label class="hint"><b>Size</b></label>
+    <input id="brushSize" type="range" min="2" max="28" value="8" aria-label="Brush size">
+  </div>
+  <div class="controls" style="justify-content:center">
+    <button class="btn" id="clearAllDrawings">Clear both pictures</button>
+    <button class="btn" onclick="window.print()">Print worksheet</button>
+  </div>
+  <p class="hint" style="text-align:center">Tip: Use a larger brush to color big areas and a smaller brush for details. You can draw with a mouse, touch screen or stylus.</p>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">II. 🎤 Speaking – What Are You Wearing?</h2>
+  <p class="instructions">Look at your picture. Listen to the model first, then record yourself speaking.</p>
+  <div class="sample">
+    <b>Model speaking:</b><br>
+    Hello! My name is Anna. I’m eight years old.<br>
+    I’m wearing a pink dress and white shoes.<br>
+    I have brown hair. I like my dress. Thank you!
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="listenBtn">🔊 Listen to the model (child voice)</button>
+    <button class="btn" id="stopSpeakBtn">⏹ Stop audio</button>
+    <span class="hint" id="voiceStatus">English child-like voice · higher pitch</span>
+  </div>
+  <div class="prompt">
+    <div><b>1. Introduce yourself</b><br>My name is ______.<br>I’m ______ years old.</div>
+    <div><b>2. Talk about your clothes</b><br>I’m wearing ______.<br>My ______ is ______.</div>
+    <div><b>3. Add more details</b><br>My shoes are ______.<br>I have ______ hair.</div>
+    <div><b>4. Give your opinion</b><br>I like my ______.<br>It is ______.</div>
+  </div>
+  <label for="mySpeech"><b>My speaking notes (optional):</b></label>
+  <textarea id="mySpeech" placeholder="My name is ... I’m ... years old. I’m wearing ..."></textarea>
+  <div class="controls">
+    <button class="btn primary" id="recordBtn">🎙 Start recording</button>
+    <button class="btn" id="stopRecordBtn" disabled>⏹ Stop recording</button>
+    <button class="btn" id="playRecordBtn" disabled>▶ Play my recording</button>
+    <button class="btn" id="downloadRecordBtn" disabled>⬇ Save recording</button>
+  </div>
+  <div id="recordStatus" class="recording" aria-live="polite">Your recording will appear here.</div>
+  <audio id="recordedAudio" controls hidden></audio>
+  <p class="hint">Recording needs microphone permission. Your recording stays in this browser unless you save it.</p>
+</section>
+<footer>FREETALK ENGLISH · HOME STUDY WORKSHEET</footer>
+</div>
+<script>
+// Freehand drawing tools over the original worksheet pictures
+let currentTool='draw';
+const drawColor=document.getElementById('drawColor');
+const brushSize=document.getElementById('brushSize');
+const canvases=[...document.querySelectorAll('.draw-canvas')];
+const contexts=canvases.map(c=>c.getContext('2d'));
+const drawingState=canvases.map(()=>({drawing:false,lastX:0,lastY:0}));
+function setupCanvas(canvas,ctx){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  const old=document.createElement('canvas');
+  old.width=canvas.width; old.height=canvas.height;
+  if(old.width&&old.height) old.getContext('2d').drawImage(canvas,0,0);
+  canvas.width=Math.max(1,Math.round(rect.width*dpr));
+  canvas.height=Math.max(1,Math.round(rect.height*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(old.width&&old.height) ctx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,rect.height);
+}
+canvases.forEach((canvas,i)=>{
+  const ctx=contexts[i],state=drawingState[i];
+  setupCanvas(canvas,ctx);
+  const point=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+  canvas.addEventListener('pointerdown',e=>{
+    e.preventDefault();canvas.setPointerCapture(e.pointerId);
+    const p=point(e);state.drawing=true;state.lastX=p.x;state.lastY=p.y;
+    ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,Number(brushSize.value)/2),0,Math.PI*2);
+    ctx.globalCompositeOperation=currentTool==='eraser'?'destination-out':'source-over';ctx.fillStyle=drawColor.value;ctx.fill();ctx.globalCompositeOperation='source-over';
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!state.drawing)return;e.preventDefault();const p=point(e);
+    ctx.beginPath();ctx.moveTo(state.lastX,state.lastY);ctx.lineTo(p.x,p.y);
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Number(brushSize.value);
+    ctx.globalCompositeOperation=currentTool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=drawColor.value;ctx.stroke();ctx.globalCompositeOperation='source-over';
+    state.lastX=p.x;state.lastY=p.y;
+  });
+  const stop=()=>{state.drawing=false;};
+  canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('pointerleave',stop);
+});
+window.addEventListener('resize',()=>canvases.forEach((c,i)=>setupCanvas(c,contexts[i])));
+document.querySelectorAll('[data-tool]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.dataset.tool==='clear'){canvases.forEach((c,i)=>contexts[i].clearRect(0,0,c.width,c.height));return;}
+  currentTool=btn.dataset.tool;
+  document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b===btn));
+}));
+document.getElementById('clearAllDrawings').addEventListener('click',()=>canvases.forEach((c,i)=>contexts[i].clearRect(0,0,c.width,c.height)));
+const modelText="Hello! My name is Anna. I’m eight years old. I’m wearing a pink dress and white shoes. I have brown hair. I like my dress. Thank you!";
+function chooseEnglishVoice(){
+  const voices=speechSynthesis.getVoices();
+  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+  // Prefer friendly/feminine English voices commonly bundled with Chrome/Edge/OS.
+  const preferred=english.find(v=>/child|junior|kid|girl|female|samantha|aria|jenny|zira|google us english/i.test(v.name));
+  return preferred || english.find(v=>/female|woman|samantha|aria|jenny|zira|google/i.test(v.name)) || english.find(v=>/^en-US/i.test(v.lang)) || english[0] || null;
+}
+function speakModel(){
+  if(!('speechSynthesis' in window)){alert('Audio playback is not supported in this browser.');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(modelText);
+  u.lang='en-US';
+  u.rate=0.88;
+  u.pitch=1.38; // brighter, younger-sounding delivery
+  u.volume=1;
+  const v=chooseEnglishVoice();
+  if(v){u.voice=v;document.getElementById('voiceStatus').textContent='Voice: '+v.name+' · child-like pitch';}
+  else{document.getElementById('voiceStatus').textContent='Using the browser default English voice · child-like pitch';}
+  speechSynthesis.speak(u);
+}
+document.getElementById('listenBtn').addEventListener('click',speakModel);
+document.getElementById('stopSpeakBtn').addEventListener('click',()=>speechSynthesis.cancel());
+// Some browsers load their voice list asynchronously.
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{chooseEnglishVoice();};
+
+let recorder, chunks=[], audioUrl='';
+const recordBtn=document.getElementById('recordBtn'), stopBtn=document.getElementById('stopRecordBtn');
+const playBtn=document.getElementById('playRecordBtn'), saveBtn=document.getElementById('downloadRecordBtn');
+const statusEl=document.getElementById('recordStatus'), audioEl=document.getElementById('recordedAudio');
+recordBtn.addEventListener('click',async()=>{
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){statusEl.textContent='Recording is not supported in this browser. Please use an updated Chrome or Edge.';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onstop=()=>{
+      const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+      if(audioUrl)URL.revokeObjectURL(audioUrl);
+      audioUrl=URL.createObjectURL(blob);audioEl.src=audioUrl;audioEl.hidden=false;
+      playBtn.disabled=false;saveBtn.disabled=false;statusEl.textContent='Recording complete! You can play or save your voice.';
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    recorder.start();recordBtn.disabled=true;stopBtn.disabled=false;
+    statusEl.textContent='Recording... Speak clearly!';
+    statusEl.classList.add('on');
+  }catch(err){statusEl.textContent='Microphone access was not allowed. Please allow microphone access and try again.';}
+});
+stopBtn.addEventListener('click',()=>{
+  if(recorder&&recorder.state!=='inactive'){recorder.stop();recordBtn.disabled=false;stopBtn.disabled=true;statusEl.classList.remove('on');}
+});
+playBtn.addEventListener('click',()=>audioEl.play());
+saveBtn.addEventListener('click',()=>{
+  if(!audioUrl)return;const a=document.createElement('a');a.href=audioUrl;a.download='my-speaking-recording.webm';a.click();
+});
+</script>
+
+<script src="homework-score-bot.js"></script>
+<script src="speaking-recognition.js"></script>
+<script src="tracker.js"></script>
+</body></html>
