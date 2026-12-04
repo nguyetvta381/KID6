@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6: Sports – Interactive Worksheet</title>
+<style>
+:root{--navy:#183653;--teal:#19a99a;--pale:#f3f8fb;--line:#d8e2e8;--muted:#687b88;--green:#dff4e8;--red:#fde7e7}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f7;color:#263746;font-family:Arial,Helvetica,sans-serif}
+.page{max-width:980px;margin:24px auto;padding:30px 34px;background:#fff;border-radius:18px;box-shadow:0 5px 22px #17324d12}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #edf1f4;padding-bottom:18px}
+.brand{font-weight:900;line-height:.9;text-align:center;color:#c8102e;font-size:27px;letter-spacing:.4px}
+.brand span{display:block;color:#111;font-size:22px;letter-spacing:1px}
+.meta{text-align:right;font-size:12px;line-height:1.8;color:#263746}
+h1{text-align:center;color:#111;font-size:28px;margin:23px 0 3px}
+.sub{text-align:center;font-weight:700;font-size:18px;margin-bottom:28px}
+.section-title{font-size:20px;font-weight:800;color:var(--navy);margin:22px 0 8px}
+.instruction{color:var(--muted);margin:0 0 17px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.question-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.question{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fbfdfe}
+.qline{font-weight:700;margin-bottom:11px}
+.options{display:flex;gap:8px;flex-wrap:wrap}
+.option{border:1px solid #ccd9e0;border-radius:9px;background:#f1f6f9;color:#193b55;padding:9px 15px;font-weight:700;cursor:pointer}
+.option:hover{border-color:var(--teal)}
+.option.selected{background:#dff5f1;border:2px solid var(--teal);padding:8px 14px}
+.option.correct{background:var(--green);border-color:#43a66b;color:#17623a}
+.option.wrong{background:var(--red);border-color:#d66b6b;color:#9d2d2d}
+.feedback{font-size:12px;margin-top:8px;min-height:16px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+button.action{border:0;border-radius:10px;padding:11px 16px;background:#eaf1f5;color:#193b55;font-weight:700;cursor:pointer}
+button.primary{background:var(--teal);color:#fff}
+.score{font-weight:700;color:var(--navy)}
+.phrase-bank{display:flex;gap:10px;flex-wrap:wrap;padding:14px;border:1px dashed #aebfc9;border-radius:12px;background:#fbfdfe;min-height:66px}
+.phrase{background:#eaf3f8;border:1px solid #b9ccd8;border-radius:10px;padding:10px 14px;color:#193b55;font-weight:700;cursor:grab;user-select:none}
+.phrase:active{cursor:grabbing}
+.phrase.used{opacity:.35;cursor:not-allowed}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.column{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.column h3{margin:0;padding:13px;text-align:center;color:var(--navy);background:#edf5f8;font-size:18px}
+.column.can h3{background:#e6f5ef}
+.column.cant h3{background:#fff0ee}
+.drop-list{padding:12px;display:grid;gap:10px}
+.drop-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #e1e8ec;border-radius:10px;padding:10px;min-height:57px;background:#fff}
+.prefix{font-weight:700;white-space:nowrap;color:#243d50}
+.dropzone{flex:1;min-width:115px;min-height:35px;border:2px dashed #b7c7d0;border-radius:8px;padding:6px 8px;color:#82919a;font-size:13px;display:flex;align-items:center}
+.dropzone.over{border-color:var(--teal);background:#effbf8}
+.dropzone .phrase{padding:6px 9px;font-size:13px;cursor:grab}
+.dropzone.filled{border-style:solid;border-color:#9bcdbd;background:#f3fbf7}
+.dropzone.correct{border-color:#43a66b;background:var(--green)}
+.dropzone.incorrect{border-color:#d66b6b;background:var(--red)}
+.small-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media(max-width:680px){.page{margin:0;padding:19px 13px;border-radius:0}header{align-items:flex-start}.brand{font-size:22px}.brand span{font-size:18px}.meta{font-size:10px}h1{font-size:24px}.question-grid,.tables{grid-template-columns:1fr}.card{padding:12px}}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none}.actions{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="brand">FREETALK<span>ENGLISH</span></div>
+  <div class="meta"><b>HOME STUDY WORKSHEET</b><br>WS_ODI3_U6_L4<br>Name: ........................................<br>Date: .........................................</div>
+</header>
+<h1>UNIT 6: SPORTS</h1>
+<div class="sub">Lesson 4: Story</div>
+
+<div class="section-title">I. 🎯 Choose the correct answer</div>
+<p class="instruction">Choose the correct verb to complete each sports phrase. Select one answer in each box.</p>
+<div class="card">
+  <div class="question-grid" id="questionGrid"></div>
+  <div class="actions">
+    <button class="action primary" id="check1">Check answers</button>
+    <button class="action" id="reset1">Try again</button>
+    <span class="score" id="score1" aria-live="polite"></span>
+  </div>
+</div>
+
+<div class="section-title">II. 🧩 What can you do?</div>
+<p class="instruction">Drag the phrases from Exercise 1 into the correct boxes. Put three activities under <b>I can</b> and three activities under <b>I can't</b>.</p>
+<div class="card">
+  <div class="phrase-bank" id="bank" aria-label="Draggable sports phrases">
+    <span class="small-note">Complete Exercise 1 to see the phrase cards here.</span>
+  </div>
+  <div class="tables">
+    <div class="column can">
+      <h3>What I can do</h3>
+      <div class="drop-list">
+        <div class="drop-row"><span class="prefix">1. I can</span><div class="dropzone" data-side="can" data-slot="0">Drop a phrase here</div></div>
+        <div class="drop-row"><span class="prefix">2. I can</span><div class="dropzone" data-side="can" data-slot="1">Drop a phrase here</div></div>
+        <div class="drop-row"><span class="prefix">3. I can</span><div class="dropzone" data-side="can" data-slot="2">Drop a phrase here</div></div>
+      </div>
+    </div>
+    <div class="column cant">
+      <h3>What I can't do</h3>
+      <div class="drop-list">
+        <div class="drop-row"><span class="prefix">1. I can't</span><div class="dropzone" data-side="cant" data-slot="0">Drop a phrase here</div></div>
+        <div class="drop-row"><span class="prefix">2. I can't</span><div class="dropzone" data-side="cant" data-slot="1">Drop a phrase here</div></div>
+        <div class="drop-row"><span class="prefix">3. I can't</span><div class="dropzone" data-side="cant" data-slot="2">Drop a phrase here</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="action primary" id="check2">Check answers</button>
+    <button class="action" id="reset2">Reset activity</button>
+    <span class="score" id="score2" aria-live="polite"></span>
+  </div>
+  <p class="small-note">Tip: On a phone or tablet, tap a phrase card and then tap an empty answer box.</p>
+</div>
+<footer>Freetalk English · Unit 6: Sports</footer>
+</div>
+<script>
+const items = [
+  {word:"cycling", answer:"go", choices:["go","do","play"], phrase:"go cycling"},
+  {word:"push-ups", answer:"do", choices:["go","do","play"], phrase:"do push-ups"},
+  {word:"martial arts", answer:"do", choices:["go","do","play"], phrase:"do martial arts"},
+  {word:"walking", answer:"go", choices:["go","do","play"], phrase:"go walking"},
+  {word:"running", answer:"go", choices:["go","do","play"], phrase:"go running"},
+  {word:"sports", answer:"play", choices:["go","do","play"], phrase:"play sports"}
+];
+const questionGrid=document.getElementById("questionGrid");
+const selected={};
+let checked1=false;
+items.forEach((item,i)=>{
+  const box=document.createElement("div"); box.className="question";
+  box.innerHTML=`<div class="qline">${i+1}. ________ ${item.word}.</div><div class="options"></div><div class="feedback" id="fb${i}"></div>`;
+  const options=box.querySelector(".options");
+  item.choices.forEach(choice=>{
+    const b=document.createElement("button"); b.className="option"; b.type="button"; b.textContent=choice;
+    b.addEventListener("click",()=>{
+      if(checked1)return;
+      selected[i]=choice;
+      options.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===b));
+      document.getElementById("fb"+i).textContent="";
+      buildBank();
+    });
+    options.appendChild(b);
+  });
+  questionGrid.appendChild(box);
+});
+function buildBank(){
+  const bank=document.getElementById("bank");
+  bank.innerHTML="";
+  const ready=checked1 || items.every((item,i)=>selected[i]===item.answer);
+  if(!ready){bank.innerHTML='<span class="small-note">Choose the correct answers in Exercise 1 to unlock the phrase cards.</span>';return;}
+  items.forEach((item,i)=>{
+    const card=document.createElement("div");card.className="phrase";card.draggable=true;card.textContent=item.phrase;card.dataset.id=i;
+    card.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(i));});
+    card.addEventListener("click",()=>{chosenPhrase=i;bank.querySelectorAll(".phrase").forEach(p=>p.style.outline="");card.style.outline="3px solid #19a99a";});
+    bank.appendChild(card);
+  });
+}
+document.getElementById("check1").addEventListener("click",()=>{
+  checked1=true;let score=0;
+  items.forEach((item,i)=>{
+    const q=questionGrid.children[i], buttons=q.querySelectorAll(".option"), fb=document.getElementById("fb"+i);
+    buttons.forEach(b=>{if(b.textContent===item.answer)b.classList.add("correct");if(selected[i]===b.textContent&&selected[i]!==item.answer)b.classList.add("wrong");});
+    if(selected[i]===item.answer){score++;fb.textContent="Correct!";fb.style.color="#21804c";}
+    else{fb.textContent="Correct answer: "+item.answer;fb.style.color="#a33";}
+  });
+  document.getElementById("score1").textContent=`Score: ${score} / 6`;
+  buildBank();
+});
+document.getElementById("reset1").addEventListener("click",()=>{
+  checked1=false;Object.keys(selected).forEach(k=>delete selected[k]);
+  questionGrid.querySelectorAll(".option").forEach(b=>b.className="option");
+  questionGrid.querySelectorAll(".feedback").forEach(f=>{f.textContent="";f.style.color="";});
+  document.getElementById("score1").textContent="";buildBank();resetDrops();
+});
+let chosenPhrase=null;
+const placements={can:[null,null,null],cant:[null,null,null]};
+function placePhrase(id,zone){
+  if(placements.can.includes(id)||placements.cant.includes(id))return;
+  const side=zone.dataset.side,slot=Number(zone.dataset.slot);
+  if(placements[side][slot]!==null)return;
+  placements[side][slot]=id;renderDrops();
+}
+document.querySelectorAll(".dropzone").forEach(zone=>{
+  zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over");});
+  zone.addEventListener("dragleave",()=>zone.classList.remove("over"));
+  zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");const id=Number(e.dataTransfer.getData("text/plain"));placePhrase(id,zone);});
+  zone.addEventListener("click",()=>{if(chosenPhrase!==null){placePhrase(chosenPhrase,zone);chosenPhrase=null;document.querySelectorAll(".phrase").forEach(p=>p.style.outline="");}});
+});
+function renderDrops(){
+  document.querySelectorAll(".dropzone").forEach(zone=>{
+    const side=zone.dataset.side,slot=Number(zone.dataset.slot),id=placements[side][slot];
+    zone.className="dropzone"+(id!==null?" filled":"");
+    zone.innerHTML=id===null?"Drop a phrase here":`<span class="phrase" draggable="false">${items[id].phrase}</span> <button type="button" aria-label="Remove phrase" style="padding:2px 7px;margin-left:auto" onclick="removePhrase('${side}',${slot})">×</button>`;
+  });
+  document.querySelectorAll(".phrase").forEach(card=>{
+    if(card.dataset.id!==undefined)card.classList.toggle("used",placements.can.includes(Number(card.dataset.id))||placements.cant.includes(Number(card.dataset.id)));
+  });
+}
+function removePhrase(side,slot){placements[side][slot]=null;renderDrops();document.getElementById("score2").textContent="";}
+function resetDrops(){
+  placements.can=[null,null,null];placements.cant=[null,null,null];
+  document.querySelectorAll(".dropzone").forEach(z=>z.className="dropzone");
+  document.getElementById("score2").textContent="";renderDrops();
+}
+document.getElementById("check2").addEventListener("click",()=>{
+  const canCount=placements.can.filter(x=>x!==null).length;
+  const cantCount=placements.cant.filter(x=>x!==null).length;
+  const total=canCount+cantCount;
+  document.querySelectorAll(".dropzone").forEach(z=>{
+    z.classList.remove("correct","incorrect");
+    if(z.textContent.includes("Drop a phrase"))return;
+    z.classList.add("correct");
+  });
+  document.getElementById("score2").textContent=`Placed: ${total} / 6 · I can: ${canCount}/3 · I can't: ${cantCount}/3`;
+  if(total===6 && canCount===3 && cantCount===3) document.getElementById("score2").textContent="Great job! You completed all 6 sentences.";
+});
+document.getElementById("reset2").addEventListener("click",resetDrops);
+buildBank();
+</script>
+</body>
+</html>

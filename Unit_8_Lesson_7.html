@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 8 – Lesson 7: Progress Check</title>
+<style>
+  :root { --navy:#173f59; --teal:#1b8790; --pale:#eef7f8; --line:#d8e2e6; --green:#218653; --red:#c44747; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px 14px 40px; font-family:Arial,Helvetica,sans-serif; color:#233746; background:#f4f7f9; }
+  .page { max-width:900px; margin:auto; background:#fff; border-radius:18px; padding:26px; box-shadow:0 5px 22px #173f5912; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; border-bottom:3px solid var(--teal); padding-bottom:16px; margin-bottom:20px; }
+  .brand { font-weight:900; color:#c51e3a; font-size:24px; line-height:.9; letter-spacing:.5px; }
+  .brand span { display:block; color:#17212a; font-size:17px; text-align:right; }
+  .worksheet { text-align:right; font-size:12px; font-weight:bold; line-height:1.6; }
+  h1 { text-align:center; color:var(--navy); font-size:25px; margin:14px 0 4px; }
+  .subtitle { text-align:center; font-weight:bold; margin-bottom:24px; }
+  .instruction { color:#526876; text-align:center; margin:0 0 18px; font-size:14px; }
+  .section-title { color:var(--navy); font-weight:800; font-size:18px; margin:18px 0 12px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:420px; margin:0 auto 24px; }
+  th,td { border:1.5px solid #536570; padding:12px 10px; text-align:center; }
+  th { background:#eaf3f5; color:#173f59; }
+  td:first-child { text-align:left; font-weight:700; padding-left:18px; }
+  .yes { color:#16834c; font-weight:900; font-size:19px; }
+  .no { color:#c23d3d; font-weight:900; font-size:19px; }
+  .questions { display:grid; gap:12px; }
+  .question { border:1px solid var(--line); border-radius:13px; padding:14px; display:grid; grid-template-columns:minmax(220px,1fr) minmax(220px, .9fr); gap:12px; align-items:center; background:#fff; }
+  .qtext { font-weight:700; line-height:1.45; }
+  .qnum { color:var(--teal); margin-right:6px; }
+  .drop { min-height:48px; border:2px dashed #91aab5; border-radius:10px; background:#f7fbfc; padding:8px 10px; display:flex; align-items:center; justify-content:center; color:#71838c; font-weight:700; text-align:center; }
+  .drop.filled { border-style:solid; border-color:var(--teal); color:var(--navy); background:#edf8f8; }
+  .drop.correct { border-color:var(--green); background:#effaf3; color:var(--green); }
+  .drop.wrong { border-color:var(--red); background:#fff3f3; color:var(--red); }
+  .bank-title { font-weight:800; color:var(--navy); margin:20px 0 10px; }
+  .bank { display:flex; flex-wrap:wrap; gap:9px; padding:14px; border-radius:13px; background:var(--pale); border:1px solid #d4e8ea; }
+  .word { border:1px solid #c8d9df; border-radius:9px; background:#fff; padding:10px 13px; font-weight:800; color:#24465a; cursor:grab; user-select:none; box-shadow:0 2px 3px #0000000b; }
+  .word:focus { outline:3px solid #83c8cc; }
+  .word.selected { background:#d8f1ef; border-color:var(--teal); }
+  .word.used { opacity:.35; cursor:default; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  button { border:0; border-radius:10px; padding:12px 18px; font-weight:800; cursor:pointer; font-size:14px; }
+  #check { background:var(--navy); color:white; }
+  #retry { background:#e9eff2; color:#284455; }
+  #clear { background:#fff2e5; color:#8a4b13; }
+  #feedback { margin-top:14px; min-height:24px; font-weight:800; text-align:center; }
+  .note { margin-top:18px; color:#71838c; font-size:12px; text-align:center; }
+  @media(max-width:620px) {
+    body { padding:10px 7px 24px; }
+    .page { padding:17px 12px; border-radius:12px; }
+    header { align-items:center; }
+    .brand { font-size:20px; }
+    h1 { font-size:21px; }
+    .question { grid-template-columns:1fr; gap:8px; }
+    .drop { min-height:46px; }
+    th,td { padding:9px 6px; font-size:14px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div class="brand">FREETALK<span>ENGLISH</span></div>
+    <div class="worksheet">HOME STUDY WORKSHEET<br>WS_ODI3_U8_L7<br>Name: ___________________<br>Date: ____________________</div>
+  </header>
+  <h1>UNIT 8: THINGS WE DO</h1>
+  <div class="subtitle">Lesson 7: Progress Check 8</div>
+  <div class="section-title">I. Look at the table and answer the questions.</div>
+  <p class="instruction">Look at the table. Then drag the correct answer into each gap. On a phone, tap an answer, then tap a gap.</p>
+  <div class="table-wrap">
+    <table aria-label="Activities table">
+      <thead><tr><th></th><th>Me</th><th>Jane</th><th>Jack</th></tr></thead>
+      <tbody>
+        <tr><td>singing</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
+        <tr><td>cleaning</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>making a machine</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>playing the piano</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">II. Choose the correct answers.</div>
+  <div class="questions" id="questions">
+    <div class="question"><div class="qtext"><span class="qnum">1.</span>Are you singing?</div><div class="drop" data-answer="Yes, I am.">Drop an answer here</div></div>
+    <div class="question"><div class="qtext"><span class="qnum">2.</span>Is Jane cleaning?</div><div class="drop" data-answer="Yes, she is.">Drop an answer here</div></div>
+    <div class="question"><div class="qtext"><span class="qnum">3.</span>Are Jane and Jack singing?</div><div class="drop" data-answer="No, they aren't.">Drop an answer here</div></div>
+    <div class="question"><div class="qtext"><span class="qnum">4.</span>Are we playing the piano?</div><div class="drop" data-answer="No, we aren't.">Drop an answer here</div></div>
+    <div class="question"><div class="qtext"><span class="qnum">5.</span>Are we making a machine?</div><div class="drop" data-answer="Yes, we are.">Drop an answer here</div></div>
+    <div class="question"><div class="qtext"><span class="qnum">6.</span>Is Jack singing?</div><div class="drop" data-answer="No, he isn't.">Drop an answer here</div></div>
+  </div>
+
+  <div class="bank-title">Answer bank</div>
+  <div class="bank" id="bank">
+    <div class="word" draggable="true" tabindex="0">Yes, I am.</div>
+    <div class="word" draggable="true" tabindex="0">Yes, she is.</div>
+    <div class="word" draggable="true" tabindex="0">No, they aren't.</div>
+    <div class="word" draggable="true" tabindex="0">No, we aren't.</div>
+    <div class="word" draggable="true" tabindex="0">Yes, we are.</div>
+    <div class="word" draggable="true" tabindex="0">No, he isn't.</div>
+  </div>
+  <div class="controls">
+    <button id="check">Check answers</button>
+    <button id="retry">Try again</button>
+    <button id="clear">Clear answers</button>
+  </div>
+  <div id="feedback" aria-live="polite"></div>
+  <div class="note">Freetalk English · Unit 8 · Lesson 7</div>
+</main>
+<script>
+(() => {
+  const words = [...document.querySelectorAll('.word')];
+  const drops = [...document.querySelectorAll('.drop')];
+  let selected = null;
+  function refreshWords() {
+    words.forEach(w => {
+      const inDrop = drops.some(d => d.dataset.value === w.textContent);
+      w.classList.toggle('used', inDrop);
+      w.draggable = !inDrop;
+      if (inDrop && selected === w) { w.classList.remove('selected'); selected = null; }
+    });
+  }
+  function place(word, drop) {
+    if (!word || !drop) return;
+    const existing = drop.dataset.value;
+    if (existing) {
+      const oldWord = words.find(w => w.textContent === existing);
+      if (oldWord) oldWord.classList.remove('used');
+    }
+    drop.dataset.value = word.textContent;
+    drop.textContent = word.textContent;
+    drop.classList.add('filled');
+    drop.classList.remove('correct','wrong');
+    refreshWords();
+    document.getElementById('feedback').textContent = '';
+  }
+  words.forEach(word => {
+    word.addEventListener('dragstart', e => {
+      if (word.classList.contains('used')) { e.preventDefault(); return; }
+      e.dataTransfer.setData('text/plain', word.textContent);
+    });
+    word.addEventListener('click', () => {
+      if (word.classList.contains('used')) return;
+      if (selected) selected.classList.remove('selected');
+      selected = word;
+      word.classList.add('selected');
+    });
+    word.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); word.click(); }
+    });
+  });
+  drops.forEach(drop => {
+    drop.addEventListener('dragover', e => e.preventDefault());
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      const value = e.dataTransfer.getData('text/plain');
+      const word = words.find(w => w.textContent === value);
+      if (word && !word.classList.contains('used')) place(word, drop);
+    });
+    drop.addEventListener('click', () => {
+      if (selected) place(selected, drop);
+      else if (drop.dataset.value) {
+        const old = words.find(w => w.textContent === drop.dataset.value);
+        if (old) old.classList.remove('used');
+        delete drop.dataset.value;
+        drop.textContent = 'Drop an answer here';
+        drop.classList.remove('filled','correct','wrong');
+        refreshWords();
+      }
+    });
+  });
+  document.getElementById('check').addEventListener('click', () => {
+    let score = 0;
+    drops.forEach(drop => {
+      const correct = drop.dataset.value === drop.dataset.answer;
+      drop.classList.toggle('correct', correct);
+      drop.classList.toggle('wrong', !!drop.dataset.value && !correct);
+      if (correct) score++;
+    });
+    const feedback = document.getElementById('feedback');
+    feedback.textContent = `You got ${score} / ${drops.length} correct.`;
+    feedback.style.color = score === drops.length ? '#218653' : '#173f59';
+  });
+  document.getElementById('retry').addEventListener('click', () => {
+    drops.forEach(d => { delete d.dataset.value; d.textContent = 'Drop an answer here'; d.classList.remove('filled','correct','wrong'); });
+    words.forEach(w => w.classList.remove('used','selected'));
+    selected = null;
+    document.getElementById('feedback').textContent = '';
+  });
+  document.getElementById('clear').addEventListener('click', () => {
+    drops.forEach(d => { delete d.dataset.value; d.textContent = 'Drop an answer here'; d.classList.remove('filled','correct','wrong'); });
+    words.forEach(w => w.classList.remove('used','selected'));
+    selected = null;
+    document.getElementById('feedback').textContent = '';
+  });
+})();
+</script>
+</body>
+</html>
